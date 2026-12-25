@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load static %}
+{% block content %}
+<div class="wrap">
+{% if not filtered %}
+<section class="hero">
+  <div class="hero-copy"><p class="eyebrow">LUMEN / 城市户外装备</p><h1>从日常，<br>走向旷野。</h1><p>轻量装备、耐用设计，陪伴每一次出发。</p><a class="button primary" href="#products">探索商品</a><div class="hero-meta">精选装备 · 随心出行</div></div>
+  <div class="hero-grid"><div class="hero-big"><img src="{% static 'shop/images/backpack.webp' %}" alt="橄榄绿户外背包"><div class="hero-overlay">EVERYDAY CARRY<br><span>日常通勤</span></div></div><div class="hero-side"><img src="{% static 'shop/images/jacket.webp' %}" alt="轻量风衣"><img src="{% static 'shop/images/bottle.webp' %}" alt="不锈钢水壶"></div></div>
+</section>
+<div class="benefits"><div><b>精选实用装备</b><span>日常与户外灵感</span></div><div><b>实时库存</b><span>下单时核验可售数量</span></div><div><b>全程订单查询</b><span>从下单到发货</span></div></div>
+{% endif %}
+<section id="products" class="catalog"><div class="section-title"><div><p class="eyebrow">SHOP THE COLLECTION</p><h2>探索精选好物</h2></div><p>{{ page.paginator.count }} 件商品</p></div>
+<form class="filters" method="get" action="{% url 'home' %}#products"><div class="category-tabs"><a class="{% if not category %}selected{% endif %}" href="{% url 'home' %}?q={{ q|urlencode }}&sort={{ sort|urlencode }}#products">全部</a>{% for c in categories %}<a class="{% if category == c.pk|stringformat:'s' %}selected{% endif %}" href="{% url 'home' %}?category={{ c.pk }}&q={{ q|urlencode }}&sort={{ sort|urlencode }}#products">{{ c.name }}</a>{% endfor %}</div><div class="search-sort"><input type="hidden" name="category" value="{{ category }}"><input type="search" name="q" placeholder="搜索商品、货号…" value="{{ q }}" aria-label="搜索商品"><select name="sort" aria-label="排序"><option value="">默认排序</option><option value="new" {% if sort == 'new' %}selected{% endif %}>最新上架</option><option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>价格从低到高</option><option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>价格从高到低</option></select><button class="button secondary">查询</button></div></form>
+<div class="product-grid">{% for p in page %}{% include "shop/product_card.html" %}{% empty %}<div class="empty">没有找到符合条件的商品，试试其他关键词。</div>{% endfor %}</div>
+{% if page.has_other_pages %}<nav class="pagination">{% if page.has_previous %}<a href="?q={{ q|urlencode }}&category={{ category }}&sort={{ sort }}&page={{ page.previous_page_number }}#products">上一页</a>{% endif %}<span>第 {{ page.number }} / {{ page.paginator.num_pages }} 页</span>{% if page.has_next %}<a href="?q={{ q|urlencode }}&category={{ category }}&sort={{ sort }}&page={{ page.next_page_number }}#products">下一页</a>{% endif %}</nav>{% endif %}</section>
+</div>
+{% endblock %}

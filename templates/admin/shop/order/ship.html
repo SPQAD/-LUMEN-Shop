@@ -1,0 +1,5 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<h1>订单 {{ order.number }} 发货</h1><p>发货后尝试向 {{ order.email }} 发送通知。实际发送需要配置 SMTP，默认只生成演示邮件。</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<div class="submit-row"><input type="submit" value="确认发货"></div></form>
+{% endblock %}

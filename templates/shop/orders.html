@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}我的订单 · LUMEN 光野{% endblock %}
+{% block content %}<div class="wrap page"><div class="section-title"><div><p class="eyebrow">MY ORDERS</p><h1>我的订单</h1></div><a href="{% url 'home' %}#products">继续选购</a></div>
+{% for order in page %}<article class="panel order-panel"><div class="order-top"><div><b>订单 {{ order.number|stringformat:"s"|slice:":8"|upper }}</b><p class="muted">{{ order.created_at|date:"Y-m-d H:i" }}</p></div><span class="status {{ order.status }}">{{ order.get_status_display }}</span></div>
+{% for i in order.items.all %}<div class="summary-row"><span>{{ i.product_name }} × {{ i.quantity }}</span><b>¥{{ i.subtotal }}</b></div>{% endfor %}
+<div class="order-bottom"><b>合计 ¥{{ order.total }}</b><a class="button secondary" href="{% url 'order_detail' order.number %}">查看详情</a></div></article>{% empty %}<div class="empty"><h2>暂时没有订单</h2><a href="{% url 'home' %}#products" class="button primary">探索商品</a></div>{% endfor %}
+{% if page.has_other_pages %}<nav class="pagination">{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">上一页</a>{% endif %}<span>第 {{ page.number }} 页</span>{% if page.has_next %}<a href="?page={{ page.next_page_number }}">下一页</a>{% endif %}</nav>{% endif %}</div>{% endblock %}

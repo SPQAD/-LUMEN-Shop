@@ -1,0 +1,19 @@
+[Unit]
+Description=LUMEN Django Gunicorn Store
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+Type=simple
+User=lumen
+Group=lumen
+WorkingDirectory=/opt/lumen
+ExecStart=/opt/lumen/.venv/bin/gunicorn config.wsgi:application --workers 2 --bind 127.0.0.1:8000 --timeout 45 --access-logfile - --error-logfile -
+Restart=on-failure
+RestartSec=3
+UMask=0022
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

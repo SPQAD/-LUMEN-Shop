@@ -1,0 +1,19 @@
+{% extends "admin/change_form.html" %}
+{% block object-tools-items %}{{ block.super }}
+{% if has_change_permission and original.status == "paid" %}
+<li><a href="{% url 'admin:shop_order_ship' original.pk %}">确认发货并发送邮件</a></li>
+{% endif %}
+{% endblock %}
+{% block after_field_sets %}{{ block.super }}
+{% if has_change_permission and original.status == "shipped" %}
+<div class="module aligned"><p><a class="button" href="{% url 'admin:shop_order_ship' original.pk %}" style="display:none">发货</a>发货通知状态请查看「邮件发送记录」。</p></div>
+{% endif %}
+{% endblock %}
+{% block submit_buttons_bottom %}{% if has_change_permission and original.status == "shipped" %}
+<div class="submit-row"><button type="submit" form="complete-form">完成订单</button><button type="submit" form="retry-form">重发通知</button></div>
+{% elif has_change_permission and original.status == "completed" %}
+<div class="submit-row"><button type="submit" form="retry-form">重发通知</button></div>{% endif %}{% endblock %}
+{% block content %}{{ block.super }}
+{% if has_change_permission and original.status == "shipped" %}<form id="complete-form" method="post" action="{% url 'admin:shop_order_complete' original.pk %}">{% csrf_token %}</form>{% endif %}
+{% if has_change_permission and original.status == "shipped" or has_change_permission and original.status == "completed" %}<form id="retry-form" method="post" action="{% url 'admin:shop_order_retry' original.pk %}">{% csrf_token %}</form>{% endif %}
+{% endblock %}

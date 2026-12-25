@@ -1,0 +1,5 @@
+{% extends "admin/base.html" %}{% load static %}
+{% block title %}{{ title }} | LUMEN 光野后台{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'shop/admin.css' %}">{% endblock %}
+{% block branding %}<div id="site-name"><a href="{% url 'admin:index' %}">LUMEN <span>光野 · 管理中心</span></a></div>{% endblock %}
+{% block nav-global %}{% if perms.shop.view_order %}<a href="{% url 'sales_report' %}" class="report-link">销售报表</a>{% endif %}{% endblock %}

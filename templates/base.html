@@ -1,0 +1,22 @@
+{% load static %}<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#183b31"><title>{% block title %}LUMEN 光野｜日常之外{% endblock %}</title><link rel="stylesheet" href="{% static 'shop/style.css' %}"></head>
+<body>
+<div class="announcement">LUMEN OUTDOOR <span>·</span> 从城市到旷野，带上好物出发</div>
+<header><div class="nav wrap">
+<a href="{% url 'home' %}" class="logo"><strong>LUMEN<span>.</span></strong><small>光 野 商 店</small></a>
+<nav class="nav-main"><a href="{% url 'home' %}">首页</a><a href="{% url 'home' %}#products">商品目录</a><a href="{% url 'orders' %}">我的订单</a></nav>
+<div class="account-nav">
+{% if user.is_authenticated %}
+{% if user.is_staff %}<a href="{% url 'admin:index' %}" class="nav-account">管理后台</a>{% else %}<a href="{% url 'orders' %}" class="nav-account">{{ user.first_name|default:user.username }}</a>{% endif %}
+<form method="post" action="{% url 'logout' %}" class="logout-form">{% csrf_token %}<button type="submit" class="link-btn">退出</button></form>
+{% else %}<a href="{% url 'login' %}" class="nav-account">登录</a>{% endif %}
+<a class="bag" href="{% url 'cart' %}"><span>购物袋</span><b>{{ cart_count }}</b></a>
+</div></div></header>
+{% if messages %}<div class="wrap alerts">{% for msg in messages %}<div class="alert {{ msg.tags }}">{{ msg }}</div>{% endfor %}</div>{% endif %}
+<main>{% block content %}{% endblock %}</main>
+<footer><div class="wrap foot-grid">
+<div><a href="{% url 'home' %}" class="logo footer-logo"><strong>LUMEN<span>.</span></strong><small>光 野 商 店</small></a><p>为城市生活与户外探索挑选实用装备。</p></div>
+<div><h4>购物服务</h4><a href="{% url 'home' %}#products">商品目录</a><a href="{% url 'orders' %}">订单与物流</a><a href="{% url 'password_change' %}">修改密码</a></div>
+<div><h4>店铺管理</h4><a href="{% url 'admin:index' %}">管理员入口</a><a href="{% url 'sales_report' %}">销售报表</a></div>
+<div><h4>购物提示</h4><p>本店为教学演示，模拟付款不会扣款。请使用虚拟收货资料。</p></div></div><div class="wrap foot-end">© LUMEN 光野商店</div></footer>
+</body></html>

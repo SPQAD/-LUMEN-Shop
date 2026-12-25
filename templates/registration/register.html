@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}顾客注册 · LUMEN 光野{% endblock %}
+{% block content %}<div class="auth-wrap"><div class="panel auth-card"><p class="eyebrow">JOIN LUMEN</p><h1>创建顾客账户</h1><form method="post" class="form">{% csrf_token %}{{ form.as_p }}<button class="button primary full">注册并登录</button></form><p>已有账户？<a class="underlined" href="{% url 'login' %}">立即登录</a></p></div></div>{% endblock %}
