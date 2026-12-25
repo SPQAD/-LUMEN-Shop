@@ -1,10 +1,8 @@
 # LUMEN 光野商店：Python + Django + MySQL 在线购物系统
 
-- 姓名：________（请填写本人姓名）
-- 学号：________（请填写本人学号）
-- 公开源码仓库：待上传 GitHub / Gitee 后填写
-- 线上网站地址：待部署后填写
-- 测试账户：请在实验报告中单独提供，不要公开管理员密码。
+- 姓名：HUANG QIU ANTONIO
+- 学号：202469990508 
+
 
 ## 项目简介
 一个面向城市户外生活方式品牌的电商教学项目。前台为原创响应式商城，后台基于 Django Admin，新增专门的销售报表。Python 3.12、Django 5.2 LTS、MySQL 8.4（也支持 MySQL 8.0），HTML/CSS、原生 Django Templates。6 张原创生成的样品图仅供演示，可用自己的真实商品图替换。
@@ -24,7 +22,7 @@
 2. 安装 MySQL Community Server 8.4 LTS，配置本机服务（默认 3306 端口），记住 root 密码。
 3. 完整解压源码，进入包含 manage.py、setup-windows.bat 的那一层。不复制旧虚拟环境。
 4. 双击 setup-windows.bat，选择 1（自动建库），输入安装 MySQL 时的 root 密码。程序创建独立数据库用户、随机密钥、迁移数据库、生成演示商品，最后提示创建网站管理员（username、email、password）。MySQL root 密码不会写入配置文件。
-5. 双击 start-windows.bat，浏览器自动打开 http://127.0.0.1:8000/。后台 http://127.0.0.1:8000/admin/。使用第 4 步创建的管理员账号。
+5. 双击 start-windows.bat，浏览器自动打开 http://127.0.0.1:8000/。使用第 4 步创建的管理员账号。
 6. 不需要 VS Code；保持本地黑色启动窗口运行。下次只需双击 start-windows.bat。关闭后本机网站停止。
 7. 若仅离线演示，配置向导可以选 3（SQLite），正式交作业应使用 MySQL 重新配置一个独立项目目录或备份后切换 .env；两种数据库数据不会自动迁移。
 
