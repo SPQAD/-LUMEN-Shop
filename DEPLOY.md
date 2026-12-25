@@ -113,7 +113,7 @@ sudo systemctl reload nginx
 ```
 浏览器输入 http://你的服务器公网IP/ 验证首页。此阶段只查看页面，不在公网明文 HTTP 上输入真实密码、收货信息或个人资料。
 
-## 8. HTTPS（推荐正式提交前必做）
+## 8. HTTPS
 域名 DNS 指向公网 IP 且能从互联网访问后：
 ```bash
 sudo apt install -y certbot python3-certbot-nginx
@@ -133,7 +133,7 @@ sudo -u lumen /opt/lumen/.venv/bin/python /opt/lumen/manage.py check --deploy
 Django secure settings 与反代协议匹配后再开放注册登录。检查部署警告、证书和访问地址；不要关闭 CSRF 或关闭安全检查来修复配置错误。Nginx 模板对登录及注册设置了基础限流，正式商业运营仍需要更全面的安全检测、监控、风控与隐私措施。
 最终商城地址：https://你的实际域名/ ，后台：https://你的实际域名/admin/。
 
-## 9. 真实邮件（按你的邮箱服务）
+## 9. 真实邮件
 先在邮箱服务商开启 SMTP 并取得授权码，确认服务器可以连接该 SMTP 服务（一般使用 465 或 587）。编辑 .env：
 ```ini
 MAIL_MODE=smtp
@@ -148,8 +148,8 @@ DEFAULT_FROM_EMAIL=实际发件邮箱
 所有值按服务商要求设置；587 一般是 EMAIL_USE_SSL=0、EMAIL_USE_TLS=1。阿里云如限制所选端口，需使用获准的加密邮件通道或邮件服务商，不建议尝试绕过限制。
 sudo systemctl restart lumen 后用自己的测试邮箱注册、模拟下单，后台填写测试物流单号并确认发货；查看邮箱实际送达及后台邮件日志。程序默认不真实寄件，只有 SMTP 后端成功返回才记“已发送”，仍需真实收件箱验证。失败时检查授权码、域名、端口、垃圾邮件与服务端限制，修复后重发。
 
-## 10. 上传 GitHub 或 Gitee
-创建公开仓库，上传源码。README 中填姓名学号、真实域名和仓库网址。不上传 .env、.venv、db.sqlite3、media/、staticfiles/、真实订单及客户数据。上传前检查文件。课程实验报告中给出教师测试顾客账号（由你注册）和老师需要的受控后台测试账号，勿把主管理员密码放到公开仓库。
+## 10. 上传 GitHub 
+创建公开仓库，上传源码。README 中填姓名学号、真实域名和仓库网址。不上传 .env、.venv、db.sqlite3、media/、staticfiles/、真实订单及客户数据。上传前检查文件。
 如果教师需要后台 CRUD 权限，可在 /admin/auth/user/ 创建独立用户，设置 Staff status，仅分配必要的商品、分类、订单等权限，不勾选 Superuser status，不授予用户管理和无关权限。
 
 ## 11. 校园网至少三个月
